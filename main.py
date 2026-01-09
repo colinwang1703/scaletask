@@ -1,10 +1,9 @@
 import argparse
 import os
-import sys
 import yaml
 import subprocess
 from datetime import datetime
-from src.mathx import generate, GENERATORS
+from src.mathx import generate
 
 
 def load_config(path="config.yaml"):
