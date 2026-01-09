@@ -3,16 +3,33 @@ from math import ceil
 
 
 def form(num1, num2, op="+"):
+    """
+    Returns a tuple (question_str, answer_str).
+    """
     if op == "+":
-        return f"{num1} + {num2} = "
+        question = f"{num1} + {num2} ="
+        answer = f"{num1 + num2}"
     elif op == "-":
-        return f"{num1} - {num2} = "
+        question = f"{num1} - {num2} ="
+        answer = f"{num1 - num2}"
     elif op == "*":
-        return f"{num1} × {num2} = "
+        question = f"{num1} × {num2} ="
+        answer = f"{num1 * num2}"
     elif op == "/":
-        return f"{num1} ÷ {num2} = "
+        question = f"{num1} ÷ {num2} ="
+        if num2 == 0:
+            answer = "undefined"
+        else:
+            quotient = num1 // num2
+            remainder = num1 % num2
+            if remainder == 0:
+                answer = f"{quotient}"
+            else:
+                answer = f"{quotient} ... {remainder}"
     else:
-        return "Invalid operator"
+        return "Invalid operator", "Error"
+
+    return question, answer
 
 
 def generate_2p2x():
@@ -138,21 +155,35 @@ GENERATORS = {
 
 class QuestionList:
     def __init__(self, c=3, t=25):
-        self.questions = []
+        self.questions = []  # Stores tuples (question_str, answer_str)
         self.c = c
         self.t = t
 
-    def add(self, question):
-        self.questions.append(question)
+    def add(self, question_data):
+        """
+        question_data: tuple (question_str, answer_str)
+        """
+        self.questions.append(question_data)
 
-    def __str__(self):
+    def _format_list(self, items):
         result = ""
-        for i in range(0, len(self.questions), self.c):
+        for i in range(0, len(items), self.c):
             for j in range(self.c):
-                if i + j < len(self.questions):
-                    result += self.questions[i + j].ljust(self.t, " ")
+                if i + j < len(items):
+                    result += items[i + j].ljust(self.t, " ")
             result += "\n"
         return result
+
+    def get_questions_str(self):
+        questions = [q[0] for q in self.questions]
+        return self._format_list(questions)
+
+    def get_answers_str(self):
+        answers = [f"{q[0]} {q[1]}" for q in self.questions]
+        return self._format_list(answers)
+
+    def __str__(self):
+        return self.get_questions_str()
 
     def shuffle(self):
         random.shuffle(self.questions)
